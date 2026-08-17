@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Colaboradores - Lojas Brincos e Companhia</title>
+    <style>
+        /* CSS para centralizar tudo e deixar o fundo bonito */
+        body {
+            font-family: Arial, sans-serif; /* Fonte limpa e padrão */
+            background: linear-gradient(135deg, #74b9ff, #a29bfe); /* Lindo fundo degradê */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center; /* Centraliza horizontalmente */
+            align-items: center;    /* Centraliza verticalmente */
+            min-height: 100vh;      /* Ocupa a altura inteira da tela */
+        }
+
+        /* Estilo da caixinha do formulário */
+        #form-cadastro {
+            background-color: #ffffff; /* Fundo branco */
+            padding: 30px;
+            border-radius: 10px;       /* Bordas arredondadas */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Sombra suave */
+            width: 100%;
+            max-width: 380px;          /* Largura máxima confortável */
+        }
+
+        h2 {
+            text-align: center;
+            color: #2d3436;
+            margin-top: 0;
+        }
+
+        /* Estilo das caixas de texto */
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+
+        /* Estilo do botão de enviar idêntico ao padrão do material */
+        input[type="submit"] {
+            width: 100%;
+            background-color: #0984e3;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #00cec9; /* Cor muda ao passar o mouse */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- O formulário usa o ID para aplicar o estilo visual e envia via POST -->
+    <form id="form-cadastro" action="processaCadastro.php" method="post">
+        <h2>Lojas Brincos</h2>
+        
+        <p>
+            Nome Completo:<br>
+            <input type="text" name="nome1" placeholder="Digite o nome completo">
+        </p>
+        
+        <p>
+            Idade:<br>
+            <input type="text" name="idade2" placeholder="Ex: 25">
+        </p>
+        
+        <p>
+            Profissão:<br>
+            <input type="text" name="profissao3" placeholder="Ex: Vendedor">
+        </p>
+        
+        <p>
+            Salário Pretendido (R$):<br>
+            <input type="text" name="salario4" placeholder="Ex: 2500.00">
+        </p>
+        
+        <p>
+            Experiência Anterior:<br>
+            <textarea name="experiencia5" rows="4" placeholder="Descreva brevemente suas experiências anteriores..."></textarea>
+        </p>
+        
+        <!-- Botão no padrão correto do seu material de estudos -->
+        <input type="submit" name="Enviar" value="Cadastrar Colaborador">
+    </form>
+
+</body>
+</html>
