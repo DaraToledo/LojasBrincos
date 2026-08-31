@@ -21,44 +21,81 @@
             border-radius: 10px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
             width: 100%;
-            max-width: 380px;
+            max-width: 450px; 
         }
         h2 {
             text-align: center;
             color: #2d3436;
             margin-top: 0;
         }
+        .colaborador-card {
+            border-bottom: 1px solid #eee;
+            padding: 8px 0;
+        }
+        .colaborador-card:last-child {
+            border-bottom: none;
+        }
     </style>
 </head>
-<body> <!-- 1. INDIQUEI O INÍCIO DO CORPO -->
+<body>
 
-    <div id="form-cadastro"> <!-- 2. CRIEIE A CAIXINHA DO CARTÃO BRANCO -->
-        <h2>Dados Confirmados</h2>
+    <div id="form-cadastro">
+        <h2>Equipe Atualizada</h2>
         
         <?php
-        // 3. O SEU PROGRAMA PHP ENTRA AQUI PARA PREENCHER OS DADOS!
-        $nomeCompleto = $_POST['nome1'];
-        $idade        = $_POST['idade2'];
-        $profissao    = $_POST['profissao3'];
-        $salario      = $_POST['salario4'];
-        $experiencia  = $_POST['experiencia5'];
+        $novoNome        = $_POST['nome1'];
+        $novaIdade       = $_POST['idade2'];
+        $novaProfissao   = $_POST['profissao3'];
+        $novoSalario     = $_POST['salario4'];
+        $novaExperiencia = $_POST['experiencia5'];
 
-        echo "<strong>Nome Completo:</strong> " . $nomeCompleto . "<br>";
-        echo "<strong>Idade:</strong> " . $idade . "<br>";
-        echo "<strong>Profissão:</strong> " . $profissao . "<br>";
-        echo "<strong>Salário Pretendido:</strong> R$ " . $salario . "<br>";
-        echo "<strong>Experiência Anterior:</strong> " . $experiencia . "<br>";
+        $equipeLojasBrincos = [
+            [
+                "nome" => "Ana Paula",
+                "idade" => "25",
+                "profissao" => "Designer de Brincos",
+                "salario" => "2800.00",
+                "experiencia" => "2 anos de experiência com folheados."
+            ],
+            [
+                "nome" => "Carlos Eduardo",
+                "idade" => "30",
+                "profissao" => "Vendedor Líder",
+                "salario" => "2100.00",
+                "experiencia" => "Trabalhou em lojas de acessórios femininos."
+            ]
+        ];
+
+        $equipeLojasBrincos[] = [
+            "nome" => $novoNome,
+            "idade" => $novaIdade,
+            "profissao" => $novaProfissao,
+            "salario" => $novoSalario,
+            "experiencia" => $novaExperiencia
+        ];
+
+        function mostrarEquipeCompleta($lista) {
+            foreach ($lista as $indice => $colaborador) {
+                $numero = $indice + 1;
+                echo "<div class='colaborador-card'>";
+                echo "<strong>Colaborador #$numero:</strong><br>";
+                echo "Nome: " . $colaborador['nome'] . "<br>";
+                echo "Idade: " . $colaborador['idade'] . " anos<br>";
+                echo "Profissão: " . $colaborador['profissao'] . "<br>";
+                echo "Salário Pretendido: R$ " . $colaborador['salario'] . "<br>";
+                echo "Experiência: " . $colaborador['experiencia'] . "<br>";
+                echo "</div>";
+                echo "<hr>";
+            }
+        }
+
+        mostrarEquipeCompleta($equipeLojasBrincos);
 
         echo "<br>";
-
-        echo "Olá $nomeCompleto, seu perfil de $profissao foi enviado. Registramos sua experiência em: $experiencia.<br>";
-
-        echo "<br>";
-
-        echo "<a href='cadastro.html'>Voltar ao formulário</a>";
+        echo "<a href='cadastro.html' style='display:block; text-align:center; color:#0984e3; text-decoration:none;'>Cadastrar outro colaborador</a>";
         ?>
         
-    </div> <!-- FECHEI A CAIXINHA DO CARTÃO -->
+    </div>
 
-</body> <!-- FECHEI O CORPO -->
+</body>
 </html>
